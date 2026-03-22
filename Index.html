@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <title>Sanjay Kumar | .NET Developer Portfolio</title>
+  <!-- Google Fonts + Font Awesome 6 -->
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap"
     rel="stylesheet">
@@ -26,6 +27,9 @@
 
     :root {
       --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.4);
+      --secondary: #8b5cf6;
+      --dark-bg: #0a0c10;
       --card-bg: #11151c;
       --border-light: #1e293b;
       --text-muted: #94a3b8;
@@ -67,6 +71,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      letter-spacing: -0.5px;
     }
 
     .nav-links {
@@ -78,6 +83,7 @@
     .nav-links a {
       font-weight: 500;
       transition: 0.2s;
+      font-size: 1rem;
       border-bottom: 2px solid transparent;
       padding-bottom: 4px;
     }
@@ -102,6 +108,7 @@
       display: flex;
       align-items: center;
       padding: 4rem 0;
+      position: relative;
     }
 
     .hero-content h1 {
@@ -120,6 +127,7 @@
       font-weight: 600;
       color: var(--primary);
       margin-bottom: 1rem;
+      letter-spacing: -0.3px;
     }
 
     .hero-desc {
@@ -135,8 +143,29 @@
       flex-wrap: wrap;
     }
 
-    .btn-primary,
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.5);
+    }
+
     .btn-outline {
+      border: 1px solid var(--primary);
       padding: 0.8rem 2rem;
       border-radius: 40px;
       font-weight: 600;
@@ -144,25 +173,6 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
-    }
-
-    .btn-primary:hover {
-      background: #2563eb;
-      transform: translateY(-3px);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--primary);
-      background: transparent;
-      color: white;
     }
 
     .btn-outline:hover {
@@ -240,6 +250,7 @@
     .project-card:hover {
       transform: translateY(-6px);
       border-color: var(--primary);
+      box-shadow: 0 12px 28px -12px rgba(59, 130, 246, 0.2);
     }
 
     .project-icon {
@@ -266,6 +277,13 @@
       border-radius: 30px;
       font-size: 0.7rem;
       font-weight: 500;
+      color: #b9d0f0;
+    }
+
+    .resume-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
     }
 
     .exp-item,
@@ -288,6 +306,7 @@
 
     .exp-company {
       color: var(--primary);
+      font-weight: 500;
     }
 
     .exp-date {
@@ -299,6 +318,10 @@
       margin-top: 0.8rem;
       color: #cbd5e6;
       list-style-position: inside;
+    }
+
+    .exp-desc li {
+      margin-bottom: 0.4rem;
     }
 
     .skills-container {
@@ -322,6 +345,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      color: #b9e0ff;
     }
 
     .skill-items {
@@ -335,6 +359,7 @@
       padding: 0.4rem 1rem;
       border-radius: 40px;
       font-size: 0.85rem;
+      font-weight: 500;
     }
 
     .contact-simple {
@@ -345,6 +370,11 @@
       border: 1px solid var(--border-light);
       max-width: 600px;
       margin: 0 auto;
+    }
+
+    .contact-simple h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
     }
 
     .contact-simple p {
@@ -397,6 +427,12 @@
         padding: 0 1.2rem;
       }
     }
+
+    .download-btn {
+      background: #1e2a3a;
+      border: 1px solid #3b82f6;
+      margin-top: 1rem;
+    }
   </style>
 </head>
 
@@ -407,7 +443,7 @@
       <div class="logo">SK<span style="color:#3b82f6;">.</span></div>
       <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
       <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
+        <a href="#home" class="active">Home</a>
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#resume">Resume</a>
@@ -418,9 +454,10 @@
   </nav>
 
   <main>
+    <!-- Hero Section -->
     <section id="home" class="hero">
       <div class="container hero-content">
-        <span class="hero-tag"><i class="fas fa-code"></i> .NET Core Specialist | Backend Architect</span>
+        <span class="hero-tag"><i class="fas fa-code"></i> .NET Core Developer | Backend Developer</span>
         <h1>Scalable Backends<br>Real-Time Systems</h1>
         <div class="hero-desc">
           I'm <strong>Sanjay Kumar</strong>, a results-driven .NET Developer with 4+ years of experience crafting secure
@@ -428,11 +465,13 @@
         </div>
         <div class="btn-group">
           <a href="#projects" class="btn-primary"><i class="fas fa-arrow-down"></i> View Projects</a>
-          <button id="downloadResumeBtn" class="btn-outline"><i class="fas fa-file-pdf"></i> Download Resume</button>
+          <button id="resumeDownloadBtnHeader" class="btn-outline"><i class="fas fa-file-pdf"></i> Download
+            Resume</button>
         </div>
       </div>
     </section>
 
+    <!-- About Section -->
     <section id="about">
       <div class="container">
         <div class="section-header">
@@ -451,7 +490,7 @@
               <li><i class="fas fa-map-marker-alt"></i> Based in India</li>
               <li><i class="fas fa-envelope"></i> skcskn@gmail.com</li>
               <li><i class="fas fa-phone-alt"></i> +91 9260949308</li>
-              <li><i class="fab fa-github"></i> github.com/sanjay-dotnet</li>
+              <!-- <li><i class="fab fa-github"></i> github.com/sanjay-dotnet</li> -->
             </ul>
           </div>
           <div
@@ -470,6 +509,7 @@
       </div>
     </section>
 
+    <!-- Projects Section -->
     <section id="projects">
       <div class="container">
         <div class="section-header">
@@ -483,38 +523,51 @@
             <h3>Phantom Blaze</h3>
             <p>Real-time backend system for multiplayer gaming using .NET Core WebSockets, Redis caching, and JWT
               authentication. Handled 500+ concurrent connections with low latency.</p>
-            <div class="project-tech"><span class="tech-badge">.NET Core</span><span
-                class="tech-badge">WebSockets</span><span class="tech-badge">Redis</span><span class="tech-badge">Clean
-                Arch</span></div>
+            <div class="project-tech">
+              <span class="tech-badge">.NET Core</span>
+              <span class="tech-badge">WebSockets</span>
+              <span class="tech-badge">Redis</span>
+              <span class="tech-badge">Clean Arch</span>
+            </div>
           </div>
           <div class="project-card">
             <div class="project-icon"><i class="fas fa-chalkboard-user"></i></div>
             <h3>Industrial Training Modules</h3>
             <p>Interactive training platform with WebGL simulations and backend API for progress tracking. Built RESTful
               endpoints and admin dashboard integration.</p>
-            <div class="project-tech"><span class="tech-badge">ASP.NET Core</span><span
-                class="tech-badge">React</span><span class="tech-badge">SQL Server</span></div>
+            <div class="project-tech">
+              <span class="tech-badge">ASP.NET Core</span>
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">SQL Server</span>
+            </div>
           </div>
           <div class="project-card">
             <div class="project-icon"><i class="fas fa-ruler-combined"></i></div>
             <h3>Measurement Utility App</h3>
             <p>Real-time measurement tool using Firebase for sync and .NET backend for data processing. Delivered
               high-precision analytics & cross-platform support.</p>
-            <div class="project-tech"><span class="tech-badge">Firebase</span><span class="tech-badge">.NET
-                Core</span><span class="tech-badge">REST API</span></div>
+            <div class="project-tech">
+              <span class="tech-badge">Firebase</span>
+              <span class="tech-badge">.NET Core</span>
+              <span class="tech-badge">REST API</span>
+            </div>
           </div>
           <div class="project-card">
             <div class="project-icon"><i class="fas fa-dumbbell"></i></div>
             <h3>CultSport Play</h3>
             <p>Fitness gamification platform featuring reward-based workouts, leaderboards, and real-time challenges.
               Integrated Firebase auth & dynamic leaderboard system.</p>
-            <div class="project-tech"><span class="tech-badge">Firebase</span><span class="tech-badge">.NET</span><span
-                class="tech-badge">Unity Client</span></div>
+            <div class="project-tech">
+              <span class="tech-badge">Firebase</span>
+              <span class="tech-badge">.NET</span>
+              <span class="tech-badge">Unity Client</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Resume Section (Experience + Education) -->
     <section id="resume">
       <div class="container">
         <div class="section-header">
@@ -522,12 +575,13 @@
           <div class="underline"></div>
           <p>Professional journey & qualifications</p>
         </div>
-        <div class="resume-wrapper" style="display:flex; flex-direction:column; gap:2.5rem;">
+        <div class="resume-wrapper">
           <div>
-            <h3 style="margin-bottom:1rem;"><i class="fas fa-briefcase"></i> Work Experience</h3>
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-briefcase"></i> Work Experience</h3>
             <div class="exp-item">
-              <div class="exp-title">Software Developer (.NET) <span class="exp-company">@ Monster Bunny
-                  Studios</span><span class="exp-date">Feb 2024 – Present</span></div>
+              <div class="exp-title">Software Developer (.NET) <span class="exp-company"> Monster Bunny Studios</span>
+              </div>
+              <div class="exp-date">Feb 2024 – Present</div>
               <ul class="exp-desc">
                 <li>• Designed scalable backend systems using .NET Core & microservices architecture.</li>
                 <li>• Built secure REST APIs and real-time WebSocket connections for interactive features.</li>
@@ -535,16 +589,16 @@
               </ul>
             </div>
             <div class="exp-item">
-              <div class="exp-title">Software Developer <span class="exp-company">@ IXR Labs</span><span
-                  class="exp-date">Aug 2023 – Feb 2024</span></div>
+              <div class="exp-title">Software Developer <span class="exp-company"> IXR Labs</span></div>
+              <div class="exp-date">Aug 2023 – Feb 2024</div>
               <ul class="exp-desc">
                 <li>• Developed Oculus training applications and WebGL simulations with C# backend integration.</li>
                 <li>• Implemented data synchronization and analytics pipelines using Firebase and REST.</li>
               </ul>
             </div>
             <div class="exp-item">
-              <div class="exp-title">Software Developer <span class="exp-company">@ Mobcoder Technology</span><span
-                  class="exp-date">Feb 2022 – Jun 2023</span></div>
+              <div class="exp-title">Software Developer <span class="exp-company"> Mobcoder Technology</span></div>
+              <div class="exp-date">Feb 2022 – Jun 2023</div>
               <ul class="exp-desc">
                 <li>• Built measurement applications integrating Firebase services & real-time data sync.</li>
                 <li>• Collaborated on cross-platform SDKs and improved API response times.</li>
@@ -552,16 +606,26 @@
             </div>
           </div>
           <div>
-            <h3 style="margin-bottom:1rem;"><i class="fas fa-graduation-cap"></i> Education</h3>
-            <div class="edu-item"><strong>MCA (Master of Computer Applications)</strong><br>Harcourt Butler Technical
-              University, 2021</div>
-            <div class="edu-item"><strong>BCA (Bachelor of Computer Applications)</strong><br>Chaudhary Charan Singh
-              University, 2018</div>
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-graduation-cap"></i> Education</h3>
+            <div class="edu-item">
+              <strong>MCA (Master of Computer Applications)</strong><br>
+              Harcourt Butler Technical University, 2022
+            </div>
+            <div class="edu-item">
+              <strong>BCA (Bachelor of Computer Applications)</strong><br>
+              Chaudhary Charan Singh University, 2020
+            </div>
+            <div style="margin-top: 2rem; text-align: center;">
+              <button id="downloadResumeBtnMain" class="btn-primary download-btn"
+                style="background: #1e2a3a; border:1px solid #3b82f6;"><i class="fas fa-download"></i> Download Full
+                Resume (PDF)</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Skills Section -->
     <section id="skills">
       <div class="container">
         <div class="section-header">
@@ -607,6 +671,7 @@
       </div>
     </section>
 
+    <!-- Connect Section (replaces contact form) -->
     <section id="connect">
       <div class="container">
         <div class="section-header">
@@ -618,8 +683,8 @@
           <h3><i class="fas fa-paper-plane"></i> Get in touch</h3>
           <p><i class="fas fa-envelope"></i> skcskn@gmail.com</p>
           <p><i class="fas fa-phone-alt"></i> +91 9260949308</p>
-          <p><i class="fab fa-linkedin"></i> linkedin.com/in/sanjay-kumar-dev</p>
-          <p><i class="fab fa-github"></i> github.com/sanjay-dotnet</p>
+          <p><i class="fab fa-linkedin"></i> https://www.linkedin.com/in/sanjaychaudharysknofficial/</p>
+          <!-- <p><i class="fab fa-github"></i> github.com/sanjay-dotnet</p> -->
         </div>
       </div>
     </section>
@@ -633,88 +698,208 @@
     // Mobile menu toggle
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => navLinks.classList.toggle('show'));
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
 
-    // Active nav highlight & close menu on click
+    // Smooth scroll + active nav
     const sections = document.querySelectorAll('section');
     const navItems = document.querySelectorAll('.nav-links a');
+
     function updateActiveNav() {
       let scrollPos = window.scrollY + 120;
       sections.forEach(sec => {
-        const top = sec.offsetTop;
-        const height = sec.offsetHeight;
+        const secTop = sec.offsetTop;
+        const secHeight = sec.offsetHeight;
         const id = sec.getAttribute('id');
-        if (scrollPos >= top && scrollPos < top + height) {
+        if (scrollPos >= secTop && scrollPos < secTop + secHeight) {
           navItems.forEach(link => {
             link.classList.remove('active');
-            if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('active');
+            }
           });
         }
       });
     }
     window.addEventListener('scroll', updateActiveNav);
     window.addEventListener('load', updateActiveNav);
-    navItems.forEach(link => {
-      link.addEventListener('click', () => navLinks.classList.remove('show'));
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+      });
     });
 
-    // Enhanced resume download: opens new window with styled resume and triggers print (save as PDF)
-    function downloadResume() {
-      const resumeHTML = `<!DOCTYPE html>
-    <html>
-    <head><title>Sanjay_Kumar_Resume_.NET_Developer</title><meta charset="UTF-8">
-    <style>
-      *{margin:0;padding:0;box-sizing:border-box;}
-      body{font-family:'Inter',system-ui;background:#fff;color:#0f172a;padding:2rem;max-width:1000px;margin:0 auto;line-height:1.5;}
-      h1{font-size:2.4rem;color:#0f2b4d;border-bottom:3px solid #3b82f6;display:inline-block;margin-bottom:0.5rem;}
-      .subhead{color:#334155;margin-bottom:1.5rem;display:flex;gap:1.5rem;flex-wrap:wrap;}
-      .section{margin-top:1.8rem;}
-      .section-title{font-size:1.5rem;font-weight:700;color:#1e40af;border-left:5px solid #3b82f6;padding-left:1rem;margin-bottom:1rem;}
-      .exp-item,.edu-item{margin-bottom:1.2rem;}
-      .exp-header{font-weight:700;font-size:1.1rem;display:flex;justify-content:space-between;flex-wrap:wrap;}
-      .company{color:#2563eb;}
-      .date{color:#475569;font-weight:normal;}
-      .desc{margin-top:0.4rem;padding-left:1rem;color:#1e293b;}
-      .skill-grid{display:flex;flex-wrap:wrap;gap:0.8rem;margin-top:0.6rem;}
-      .skill-tag{background:#e2e8f0;padding:0.2rem 0.9rem;border-radius:30px;font-size:0.8rem;}
-      hr{margin:1rem 0;border-color:#cbd5e1;}
-      .contact-row{display:flex;gap:2rem;flex-wrap:wrap;background:#f1f5f9;padding:0.8rem;border-radius:20px;margin-top:1rem;}
-    </style>
-    </head>
-    <body>
-      <h1>Sanjay Kumar</h1>
-      <div class="subhead"><span>📞 +91 9260949308</span><span>✉️ skcskn@gmail.com</span><span>📍 India</span><span>🔗 linkedin.com/in/sanjay-kumar-dev</span></div>
-      <div class="section"><div class="section-title">Professional Summary</div><p>Results-driven .NET Developer with 4 years of professional experience, including 2+ years specializing in .NET Core, C#, and scalable backend development. Skilled in building secure RESTful APIs, implementing real-time communication using WebSockets, and developing responsive frontends with React.</p></div>
-      <div class="section"><div class="section-title">Work Experience</div>
-        <div class="exp-item"><div class="exp-header">Software Developer (.NET) <span class="company">Monster Bunny Studios</span> <span class="date">Feb 2024 – Present</span></div><div class="desc">• Developed scalable backend systems using .NET Core.<br>• Built secure REST APIs and implemented WebSockets.<br>• Improved performance using caching and async processing.</div></div>
-        <div class="exp-item"><div class="exp-header">Software Developer <span class="company">IXR Labs</span> <span class="date">Aug 2023 – Feb 2024</span></div><div class="desc">• Developed Oculus training applications and WebGL simulations.<br>• Integrated Firebase and backend services.</div></div>
-        <div class="exp-item"><div class="exp-header">Software Developer <span class="company">Mobcoder Technology</span> <span class="date">Feb 2022 – Jun 2023</span></div><div class="desc">• Built measurement applications and integrated Firebase services.<br>• Worked on real-time data synchronization.</div></div>
-      </div>
-      <div class="section"><div class="section-title">Technical Skills</div>
-        <div><strong>Languages:</strong> C#, JavaScript, C++</div>
-        <div><strong>Backend:</strong> .NET Core, ASP.NET Core, REST APIs, Entity Framework Core, LINQ, WebSockets, JWT, Clean Architecture</div>
-        <div><strong>Databases:</strong> SQL Server, MySQL, Firebase, Redis</div>
-        <div><strong>Frontend:</strong> HTML, CSS, React, Razor</div>
-        <div><strong>Cloud & DevOps:</strong> Azure, AWS (S3), CI/CD, Git</div>
-        <div><strong>Tools:</strong> Visual Studio, Rider, VS Code, Postman, Swagger</div>
-      </div>
-      <div class="section"><div class="section-title">Key Projects</div>
-        <div class="exp-item"><div class="exp-header">Phantom Blaze</div><div class="desc">Real-time backend system using .NET Core and WebSockets with Redis caching.</div></div>
-        <div class="exp-item"><div class="exp-header">Industrial Training Modules</div><div class="desc">Interactive training application with REST API and React frontend.</div></div>
-        <div class="exp-item"><div class="exp-header">CultSport Play</div><div class="desc">Fitness app features with Firebase integration and dynamic leaderboards.</div></div>
-      </div>
-      <div class="section"><div class="section-title">Education</div><div><strong>MCA</strong> – Harcourt Butler Technical University</div><div><strong>BCA</strong> – Chaudhary Charan Singh University</div></div>
-      <hr><div style="text-align:center; font-size:0.8rem;">© Sanjay Kumar • .NET Developer • Portfolio resume</div>
-      <script>window.onload=()=>{window.print();};<\/script>
-    </body>
-    </html>`;
-      const win = window.open('', '_blank');
-      win.document.write(resumeHTML);
-      win.document.close();
+    // Enhanced Download Resume Function (Beautiful printable PDF)
+    function generateResumeHTML() {
+      return `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Sanjay_Kumar_Resume_.NET_Developer</title>
+        <meta charset="UTF-8">
+        <style>
+          * { margin: 0; padding: 0; box-sizing: border-box; }
+          body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: white;
+            color: #0f172a;
+            padding: 2.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            line-height: 1.5;
+          }
+          h1 {
+            font-size: 2.4rem;
+            color: #0f2b4d;
+            border-bottom: 3px solid #3b82f6;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+          }
+          .subhead {
+            color: #334155;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+          }
+          .section {
+            margin-top: 1.8rem;
+          }
+          .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e40af;
+            border-left: 5px solid #3b82f6;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+          }
+          .exp-item, .edu-item, .project-item {
+            margin-bottom: 1.2rem;
+            break-inside: avoid;
+          }
+          .exp-header {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+          }
+          .company {
+            color: #2563eb;
+          }
+          .date {
+            color: #475569;
+            font-weight: normal;
+          }
+          .desc {
+            margin-top: 0.4rem;
+            padding-left: 1rem;
+            color: #1e293b;
+          }
+          .skill-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.6rem;
+          }
+          .skill-tag {
+            background: #e2e8f0;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+          }
+          hr {
+            margin: 1rem 0;
+            border-color: #cbd5e1;
+          }
+          .contact-row {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            background: #f1f5f9;
+            padding: 0.8rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+          }
+          @media print {
+            body { padding: 0.5cm; }
+            .section { break-inside: avoid; }
+            .exp-item { break-inside: avoid; }
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Sanjay Kumar</h1>
+        <div class="subhead">
+          <span>📞 +91 9260949308</span>
+          <span>✉️ skcskn@gmail.com</span>
+          <span>📍 India</span>
+          <span>🔗 https://www.linkedin.com/in/sanjaychaudharysknofficial/</span>
+        </div>
+        <div class="section">
+          <div class="section-title">Professional Summary</div>
+          <p>Results-driven .NET Developer with 4 years of professional experience, including 2+ years specializing in .NET Core, C#, and scalable backend development. Skilled in building secure RESTful APIs, implementing real-time communication using WebSockets, and developing responsive frontends with React.</p>
+        </div>
+        <div class="section">
+          <div class="section-title">Work Experience</div>
+          <div class="exp-item"><div class="exp-header">Software Developer (.NET) <span class="company">Monster Bunny Studios</span> <span class="date">Feb 2024 – Present</span></div><div class="desc">• Developed scalable backend systems using .NET Core.<br>• Built secure REST APIs and implemented WebSockets.<br>• Improved performance using caching and async processing.</div></div>
+          <div class="exp-item"><div class="exp-header">Software Developer <span class="company">IXR Labs</span> <span class="date">Aug 2023 – Feb 2024</span></div><div class="desc">• Developed Oculus training applications and WebGL simulations.<br>• Integrated Firebase and backend services.</div></div>
+          <div class="exp-item"><div class="exp-header">Software Developer <span class="company">Mobcoder Technology</span> <span class="date">Feb 2022 – Jun 2023</span></div><div class="desc">• Built measurement applications and integrated Firebase services.<br>• Worked on real-time data synchronization.</div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Technical Skills</div>
+          <div><strong>Languages:</strong> C#, JavaScript, C++</div>
+          <div><strong>Backend:</strong> .NET Core, ASP.NET Core, REST APIs, Entity Framework Core, LINQ, WebSockets, JWT, Clean Architecture</div>
+          <div><strong>Databases:</strong> SQL Server, MySQL, Firebase, Redis</div>
+          <div><strong>Frontend:</strong> HTML, CSS, React, Razor</div>
+          <div><strong>Cloud & DevOps:</strong> Azure, AWS (S3), CI/CD, Git</div>
+          <div><strong>Tools:</strong> Visual Studio, Rider, VS Code, Postman, Swagger</div>
+        </div>
+        <div class="section">
+          <div class="section-title">Key Projects</div>
+          <div class="exp-item"><div class="exp-header">Phantom Blaze</div><div class="desc">Real-time backend system using .NET Core and WebSockets with Redis caching. Handled high concurrency.</div></div>
+          <div class="exp-item"><div class="exp-header">Industrial Training Modules</div><div class="desc">Interactive training application with REST API and React frontend.</div></div>
+          <div class="exp-item"><div class="exp-header">CultSport Play</div><div class="desc">Fitness app features with Firebase integration and dynamic leaderboards.</div></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Education</div>
+          <div><strong>MCA</strong> – Harcourt Butler Technical University</div>
+          <div><strong>BCA</strong> – Chaudhary Charan Singh University</div>
+        </div>
+        <hr>
+        <div style="text-align:center; font-size:0.8rem;">© Sanjay Kumar • .NET Developer • Portfolio resume</div>
+      </body>
+      </html>
+    `;
     }
 
-    const downloadBtn = document.getElementById('downloadResumeBtn');
-    if (downloadBtn) downloadBtn.addEventListener('click', downloadResume);
+    function downloadResume() {
+      const resumeHtml = generateResumeHTML();
+      const blob = new Blob([resumeHtml], { type: 'text/html' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = 'Sanjay_Kumar.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      // Also provide print dialog prompt for PDF
+      setTimeout(() => {
+        alert('Resume downloaded as HTML. Open it and press Ctrl+P (Cmd+P) to save as PDF for best printable version.');
+      }, 100);
+    }
+
+    // attach download handlers
+    const btnMain = document.getElementById('downloadResumeBtnMain');
+    const btnHeader = document.getElementById('resumeDownloadBtnHeader');
+    if (btnMain) btnMain.addEventListener('click', downloadResume);
+    if (btnHeader) btnHeader.addEventListener('click', downloadResume);
   </script>
 </body>
 
